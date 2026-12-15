@@ -16,7 +16,7 @@ case "${1:-}" in
         exec ./linux_project/bin/client --port "$PORT" --id "$1" --dir "$RUN_DIR"
         ;;
     *)
-        echo "Використання: bash demo.sh {broker|A|B|C}" >&2
+        echo "Використання: bash starter.sh {broker|A|B|C}" >&2
         exit 2
         ;;
 esac
