@@ -6,7 +6,7 @@ LDLIBS ?=
 
 BIN := bin
 
-all: $(BIN)/broker $(BIN)/archive
+all: $(BIN)/broker $(BIN)/archive $(BIN)/client
 
 $(BIN):
 	mkdir -p $@
@@ -18,6 +18,9 @@ $(BIN)/broker: $(BIN)/broker.o $(BIN)/common.o $(BIN)/archive_link.o
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 $(BIN)/archive: $(BIN)/archive.o $(BIN)/common.o
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ $(LDLIBS) -o $@
+
+$(BIN)/client: $(BIN)/client.o $(BIN)/load.o $(BIN)/common.o
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 clean:
