@@ -1,0 +1,25 @@
+CXX ?= g++
+CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -pthread
+CPPFLAGS ?=
+LDFLAGS ?=
+LDLIBS ?=
+
+BIN := bin
+
+all: $(BIN)/broker
+
+$(BIN):
+	mkdir -p $@
+
+$(BIN)/%.o: %.cpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+$(BIN)/broker: $(BIN)/broker.o $(BIN)/common.o $(BIN)/archive_link.o
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ $(LDLIBS) -o $@
+
+clean:
+	rm -rf $(BIN)
+
+-include $(wildcard $(BIN)/*.d)
+
+.PHONY: all clean
