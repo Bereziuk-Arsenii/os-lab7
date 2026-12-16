@@ -3,7 +3,15 @@ set -e
 
 cd -- "$(dirname -- "$0")"
 
-PORT=50708
+
+if [[ $# -ne 2 || ! $2 =~ ^[0-9]{1,5}$ ]] ||
+   (( 10#$2 < 1 || 10#$2 > 65535 )); then
+    echo "Використання: bash starter.sh {broker|A|B|C} <порт (1–65535)>" >&2
+    exit 2
+fi
+
+
+PORT=PORT=$((10#$2))
 RUN_DIR="run/demo-$PORT"
 
 case "${1:-}" in

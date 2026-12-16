@@ -30,10 +30,10 @@ bash demo.sh
 Якщо `tmux` немає, відкрий чотири термінали й запусти по одній команді в кожному, починаючи з брокера:
 
 ```bash
-bash starter.sh broker
-bash starter.sh A
-bash starter.sh B
-bash starter.sh C
+bash starter.sh broker <номер порту>
+bash starter.sh A <номер порту>
+bash starter.sh B <номер порту>
+bash starter.sh C <номер порту>
 ```
 
 У цьому разі журнали зберігаються в `run/demo-50708/`.
